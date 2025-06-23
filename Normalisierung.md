@@ -12,6 +12,7 @@ Fehlervermeidung: Datenbankregeln sorgen für mehr Genauigkeit und Konsistenz.
 * Datenbanken können viel größere Datenmengen effizienter verwaltet werden. Excel ist begrenzt und wird ggf. langsamer.
 * Bei gleichzeitiger Bearbeitung sind in Excel ggf. Sperrungen der Datei möglich.
 * In Excel sind die Daten unter Umständen redundant. Datenbanken vermeiden Redundanz. Redundanz bedeutet, dass Daten mehrfach gespeichert werden und sich dadurch evtl. widersprechen. 
+* In Datenbanken kann man verhindern, dass Daten (versehentlich) gelöscht werden, die an anderer Stelle noch benötigt werden. 
 
 Beispiel zur Redundanz in Excel: 
 
@@ -60,10 +61,31 @@ Lösung #2: Künstlername + CDTitel + Liedname werden zum zusammengesetzen prima
 | Santana          | 20.07.1947   | Best of     | TCM   | Bra        | Brasilien | Aqua Marine           | 56:32      |
 usw.   
 
-CS-Sammlung (**..Künstlername..**, Geburtsdatum, **..CDTitel..**, Label, LandKürzel, Land, **..Liedname..**, Spieldauer)
+CS-Sammlung (**Künstlername**, Geburtsdatum, **CDTitel**, Label, LandKürzel, Land, **Liedname**, Spieldauer)
 ```
 
-## Forderungen der 1NF nach Codd:
+## Forderungen der 2NF nach Codd:
 
 1. Tabelle muss bereits in 1NF sein. 
 2. Alle Nichtschlüssel-Attribute müssen vollständig abhängig vom Primärschlüssel der Tabelle sein.
+
+### Wir bringen die CD-Sammlung in Schritt 2 nach 2NF
+
+Für jedes Nichtschlüsselattribut wird die Frage gestellt: "Können sie mir den Wert nennen, wenn ich nur einen Teil des zusammengesetzten Primärschlüssels gebe?"
+
+Konkret: "Können sie mir das Geburtsdatum nennen, wenn ich den Künstlername 'Santana' gebe?"
+Antwort: "Ja" -> Also hängt das Geburtsdatum nur vom Künstlernamen ab. 
+
+Wenn die Antwort "ja" ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird zum Primärschlüssel der neuen Tabelle. Die Tabellen sehen jetzt so aus: 
+
+CS-Sammlung (**Künstlername**, **CDTitel**, LandKürzel, Land, **Liedname**, Spieldauer)
+
+Künstler (**Künstlername**, Geburtsdatum)
+
+KünstlerCD (**Künstlername**, **CDTitel**, Label, LandKürzel, Land)
+
+## Forderungen der 3NF nach Codd:
+
+1. Tabelle muss bereits in 2NF sein. 
+2. Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben. 
+
