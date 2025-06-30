@@ -89,3 +89,25 @@ KünstlerCD (**Künstlername**, **CDTitel**, Label, LandKürzel, Land)
 1. Tabelle muss bereits in 2NF sein. 
 2. Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben. 
 
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüsselattribut gebe?"
+
+Konkret: "Können sie mir das Land nennen, wenn ich ihnen "DE" gebe?"
+
+´´´
+3NF_CD-Sammlung (**Künstlername**, **CDTitel**, **Liedname**)
+
+Künstler (**Künstlername**, Geburtsdatum)
+
+KünstlerCD (**Künstlername**, **CDTitel**, Label, LandKürzel, Land, Spieldauer)
+
+3NF_Land (**Landkürzel**, Land)
+
+´´´
+Die Tabelle CD-Sammlung hat keine NS-Attribute. Also ist die Tabelle automatisch in 3NF, sobald sie in NF ist. 
+Die Tabelle Künstler hat nur ein NS-Attribut. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist. 
+Das Land ist abhängig vom Landkürzel. Konkret: Wenn ich "DE" gebe, dann ist die Antwort eindeutig "Deutschland".
+Das abhängige Attribut wird nun ausgeschnitten und in eine neue Tabelle eingefügt. 
+Dasjenige Attribut, von dem das abhängige abhängt, wird zum Schlüssel in der neuen Tabelle.  
+
+
+
