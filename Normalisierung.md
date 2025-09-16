@@ -109,5 +109,7 @@ Das Land ist abhängig vom Landkürzel. Konkret: Wenn ich "DE" gebe, dann ist di
 Das abhängige Attribut wird nun ausgeschnitten und in eine neue Tabelle eingefügt. 
 Dasjenige Attribut, von dem das abhängige abhängt, wird zum Schlüssel in der neuen Tabelle.  
 
+### Wir bringen die die CD-Sammlung in Schritt 3 nach 3NF
+
 
 
